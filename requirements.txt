@@ -1,0 +1,11 @@
+opencv-python
+requests
+torch
+torchvision
+pillow
+numpy
+fastapi
+uvicorn
+python-dotenv
+python-vlc
+scikit-learn

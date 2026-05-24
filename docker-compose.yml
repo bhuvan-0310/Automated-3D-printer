@@ -1,0 +1,29 @@
+services:
+  web:
+    build: .
+    container_name: mtp-pipeline-web
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./web/static:/app/web/static
+      - ./.env:/app/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python run.py web
+    restart: unless-stopped
+
+  monitor:
+    build: .
+    container_name: mtp-pipeline-monitor
+    volumes:
+      - ./data:/app/data
+      - ./web/static:/app/web/static
+      - ./.env:/app/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Example command, you might need to adjust the --ref path
+    command: python run.py monitor --object object1
+    restart: unless-stopped
+    depends_on:
+      - web

@@ -1,0 +1,36 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local environment configuration
+.env
+.shared_state.json
+data/.shared_state.json
+
+# Operating System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Large Data & Datasets
+data/
+
+# Machine learning model weights/checkpoints
+*.pkl
+*.pt
+*.pth
+*.onnx
+
+# Docker configuration/logs if any
+docker-compose.override.yml
